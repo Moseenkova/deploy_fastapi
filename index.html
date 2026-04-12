@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Список книг</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    .title {
+      font-weight: bold;
+    }
+    .author {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Список книг</h1>
+  <ul id="books-list"></ul>
+
+  <script>
+    async function fetchBooks() {
+      try {
+        const response = await fetch('http://localhost:8000/books');
+        if (!response.ok) {
+          throw new Error('Ошибка при загрузке данных');
+        }
+        const books = await response.json();
+        const list = document.getElementById('books-list');
+        list.innerHTML = '';
+        books.forEach(book => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="title">${book.title}</span> — <span class="author">${book.author}</span>`;
+          list.appendChild(li);
+        });
+      } catch (error) {
+        console.error(error);
+        document.getElementById('books-list').innerHTML = '<li>Не удалось загрузить книги</li>';
+      }
+    }
+
+    fetchBooks();
+  </script>
+</body>
+</html>
